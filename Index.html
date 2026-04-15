@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Excel 30-Day Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #16a34a;
+    --green-light: #dcfce7;
+    --green-mid: #4ade80;
+    --blue: #2563eb;
+    --blue-light: #dbeafe;
+    --purple: #7c3aed;
+    --purple-light: #ede9fe;
+    --amber: #d97706;
+    --amber-light: #fef3c7;
+    --bg: #f8f7f4;
+    --surface: #ffffff;
+    --text: #1a1a1a;
+    --muted: #6b7280;
+    --border: #e5e3de;
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .site-header {
+    background: var(--text);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    color: #fff;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .logo-badge {
+    background: #16a34a;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 99px;
+    letter-spacing: 0.5px;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .progress-pill {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 99px;
+    padding: 6px 14px;
+    font-size: 13px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .progress-pill-fill {
+    width: 60px;
+    height: 4px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .progress-pill-inner {
+    height: 100%;
+    background: var(--green-mid);
+    border-radius: 99px;
+    transition: width 0.4s ease;
+  }
+
+  .reset-btn {
+    background: none;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.6);
+    font-size: 12px;
+    font-family: 'DM Sans', sans-serif;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .reset-btn:hover { border-color: rgba(255,255,255,0.4); color: #fff; }
+
+  /* HERO */
+  .hero {
+    background: var(--text);
+    padding: 3rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0; right: 0;
+    height: 40px;
+    background: var(--bg);
+    border-radius: 40px 40px 0 0;
+  }
+
+  .hero-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    margin-bottom: 0.75rem;
+  }
+
+  .hero h1 span { color: var(--green-mid); }
+
+  .hero p {
+    color: rgba(255,255,255,0.55);
+    font-size: 15px;
+    font-weight: 300;
+    max-width: 480px;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .stat-chip {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .stat-chip .val {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .stat-chip .lbl {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  .stat-divider {
+    width: 1px;
+    background: rgba(255,255,255,0.12);
+    align-self: stretch;
+  }
+
+  /* MAIN */
+  .main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+  }
+
+  /* WEEK SECTION */
+  .week-section {
+    margin-bottom: 2.5rem;
+  }
+
+  .week-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1rem;
+    padding-bottom: 12px;
+    border-bottom: 1.5px solid var(--border);
+  }
+
+  .week-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .week-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+
+  .week-sub {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 300;
+    margin-top: 1px;
+  }
+
+  .week-progress {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  /* DAYS GRID */
+  .days-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+  }
+
+  /* DAY CARD */
+  .day-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.1s, box-shadow 0.15s;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    user-select: none;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .day-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--week-color);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .day-card:hover {
+    border-color: #d1d5db;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  }
+
+  .day-card:hover::before { opacity: 0.6; }
+
+  .day-card.done {
+    background: #fafafa;
+    border-color: var(--week-color);
+  }
+
+  .day-card.done::before { opacity: 1; }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .day-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .day-card.done .day-num { color: var(--week-color); }
+
+  .check-box {
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    border: 1.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, border-color 0.15s;
+    flex-shrink: 0;
+  }
+
+  .day-card.done .check-box {
+    background: var(--week-color);
+    border-color: var(--week-color);
+  }
+
+  .check-svg { display: none; }
+  .day-card.done .check-svg { display: block; }
+
+  .day-topics {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  .day-card.done .day-topics {
+    color: var(--muted);
+    text-decoration: line-through;
+    text-decoration-color: #d1d5db;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 99px;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+  }
+
+  .tag-revision { background: #dbeafe; color: #1d4ed8; }
+  .tag-practice { background: #ede9fe; color: #6d28d9; }
+  .tag-project  { background: #dcfce7; color: #15803d; }
+
+  /* TODAY INDICATOR */
+  .day-card.today-card {
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 3px rgba(245,158,11,0.12);
+  }
+
+  .today-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #f59e0b;
+    animation: pulse 1.5s infinite;
+  }
+
+  @keyframes pulse {
+    0%,100%{ opacity:1; transform:scale(1); }
+    50%{ opacity:0.5; transform:scale(1.3); }
+  }
+
+  /* BIG PROGRESS BAR */
+  .overall-progress {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .overall-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    min-width: 80px;
+  }
+
+  .big-bar {
+    flex: 1;
+    min-width: 160px;
+    height: 10px;
+    background: var(--bg);
+    border-radius: 99px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .big-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #16a34a, #4ade80);
+    border-radius: 99px;
+    transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .overall-pct {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text);
+    min-width: 52px;
+    text-align: right;
+  }
+
+  .overall-days {
+    font-size: 12px;
+    color: var(--muted);
+    min-width: 80px;
+  }
+
+  /* CONFETTI canvas */
+  #confetti-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  @media (max-width: 600px) {
+    .site-header { padding: 0 1rem; }
+    .hero { padding: 2rem 1rem 3rem; }
+    .main { padding: 1.5rem 1rem 3rem; }
+    .days-grid { grid-template-columns: 1fr 1fr; }
+    .stat-divider { display: none; }
+    .progress-pill-fill { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<header class="site-header">
+  <div class="logo">
+    ExcelPath <span class="logo-badge">30 DAYS</span>
+  </div>
+  <div class="header-right">
+    <div class="progress-pill">
+      <div class="progress-pill-fill">
+        <div class="progress-pill-inner" id="header-bar"></div>
+      </div>
+      <span id="header-text">0 / 30</span>
+    </div>
+    <button class="reset-btn" onclick="resetAll()">Reset</button>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <h1>Your Excel<br><span>30-Day</span> Roadmap</h1>
+    <p>From basics to job-ready dashboards. Check off each day as you complete it and track your journey to Excel mastery.</p>
+    <div class="stats-row">
+      <div class="stat-chip">
+        <div class="val" id="stat-done">0</div>
+        <div class="lbl">Days Done</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-chip">
+        <div class="val" id="stat-left">30</div>
+        <div class="lbl">Remaining</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-chip">
+        <div class="val" id="stat-streak">0</div>
+        <div class="lbl">Day Streak</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="main">
+
+  <div class="overall-progress">
+    <div class="overall-label">Overall Progress</div>
+    <div class="big-bar"><div class="big-bar-fill" id="big-bar" style="width:0%"></div></div>
+    <div class="overall-pct" id="overall-pct">0%</div>
+    <div class="overall-days" id="overall-days">0 of 30 days complete</div>
+  </div>
+
+  <div id="roadmap"></div>
+</main>
+
+<script>
+const WEEKS = [
+  {
+    id: 1,
+    color: '#16a34a',
+    bgColor: '#dcfce7',
+    icon: '🟢',
+    label: 'Week 1: Strong Foundation',
+    sub: 'Day 1–7 · Clean basics + confidence',
+    days: [
+      { n:1,  topics: 'Excel Interface + Shortcuts\nPaste Special' },
+      { n:2,  topics: 'Cell References\nRelative, Absolute, Mixed' },
+      { n:3,  topics: 'Formatting + Conditional Formatting\nHighlight duplicates, top values' },
+      { n:4,  topics: 'Sorting & Filtering\nReal dataset practice' },
+      { n:5,  topics: 'Data Validation\nDropdowns, restrictions' },
+      { n:6,  topics: 'Flash Fill + Text to Columns' },
+      { n:7,  topics: 'Revision: Clean messy data + format it', tag: 'revision' },
+    ]
+  },
+  {
+    id: 2,
+    color: '#2563eb',
+    bgColor: '#dbeafe',
+    icon: '🟡',
+    label: 'Week 2: Core Functions',
+    sub: 'Day 8–14 · Become fast with formulas',
+    days: [
+      { n:8,  topics: 'Math Functions\nSUM, ROUND, etc.' },
+      { n:9,  topics: 'Logical Functions\nIF, AND, OR' },
+      { n:10, topics: 'Text Functions\nLEFT, RIGHT, MID, LEN' },
+      { n:11, topics: 'Date & Time Functions' },
+      { n:12, topics: 'Error Handling\nIFERROR, ISERROR' },
+      { n:13, topics: 'Statistical Functions\nAVERAGE, COUNT, etc.' },
+      { n:14, topics: 'Practice: Build a mini report', tag: 'practice' },
+    ]
+  },
+  {
+    id: 3,
+    color: '#7c3aed',
+    bgColor: '#ede9fe',
+    icon: '🔵',
+    label: 'Week 3: Lookups',
+    sub: 'Day 15–21 · Master Excel\'s core power',
+    days: [
+      { n:15, topics: 'VLOOKUP\nExact & Approximate' },
+      { n:16, topics: 'HLOOKUP + Limitations' },
+      { n:17, topics: 'MATCH Function' },
+      { n:18, topics: 'INDEX Function' },
+      { n:19, topics: 'INDEX + MATCH\n⭐ Most important combo' },
+      { n:20, topics: 'Advanced Lookups\nDouble lookup, Row+Column' },
+      { n:21, topics: 'Revision: Real sales/customer data problems', tag: 'revision' },
+    ]
+  },
+  {
+    id: 4,
+    color: '#d97706',
+    bgColor: '#fef3c7',
+    icon: '🟣',
+    label: 'Week 4: Advanced + Analytics',
+    sub: 'Day 22–30 · Become job-ready',
+    days: [
+      { n:22, topics: 'SUMPRODUCT\nVery powerful function' },
+      { n:23, topics: 'Array Formulas\nBasic intro' },
+      { n:24, topics: 'Advanced Filter' },
+      { n:25, topics: 'What-If Analysis + Data Tables' },
+      { n:26, topics: 'Pivot Tables\n🔥 Must know' },
+      { n:27, topics: 'Charts + Dashboard Basics' },
+      { n:28, topics: 'Scenario Manager + Consolidation' },
+      { n:29, topics: 'Power Query\nIntro level' },
+      { n:30, topics: 'Final Project: Full Dashboard\nClean data · Formulas · Pivot · Charts', tag: 'project' },
+    ]
+  }
+];
+
+const KEY = 'excelpath_done_v2';
+let done = new Set(JSON.parse(localStorage.getItem(KEY) || '[]'));
+
+function save() { localStorage.setItem(KEY, JSON.stringify([...done])); }
+
+function getStreak() {
+  let streak = 0;
+  for (let i = 1; i <= 30; i++) {
+    if (done.has(i)) streak++;
+    else break;
+  }
+  return streak;
+}
+
+function updateAll() {
+  const count = done.size;
+  const pct = Math.round(count / 30 * 100);
+
+  document.getElementById('header-bar').style.width = pct + '%';
+  document.getElementById('header-text').textContent = count + ' / 30';
+  document.getElementById('big-bar').style.width = pct + '%';
+  document.getElementById('overall-pct').textContent = pct + '%';
+  document.getElementById('overall-days').textContent = count + ' of 30 days complete';
+  document.getElementById('stat-done').textContent = count;
+  document.getElementById('stat-left').textContent = 30 - count;
+  document.getElementById('stat-streak').textContent = getStreak();
+
+  WEEKS.forEach(w => {
+    const wDone = w.days.filter(d => done.has(d.n)).length;
+    const el = document.getElementById('week-prog-' + w.id);
+    if (el) el.textContent = wDone + ' / ' + w.days.length;
+  });
+}
+
+function toggle(n) {
+  const wasDone = done.has(n);
+  if (wasDone) done.delete(n);
+  else done.add(n);
+  save();
+
+  const card = document.querySelector('[data-day="' + n + '"]');
+  if (card) card.classList.toggle('done', !wasDone);
+
+  if (!wasDone && done.size === 30) celebrate();
+  updateAll();
+}
+
+function resetAll() {
+  if (!confirm('Reset all progress?')) return;
+  done.clear(); save();
+  document.querySelectorAll('.day-card').forEach(c => c.classList.remove('done'));
+  updateAll();
+}
+
+function celebrate() {
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const pieces = Array.from({length:120}, () => ({
+    x: Math.random()*canvas.width, y: -10,
+    r: Math.random()*8+4,
+    d: Math.random()*10+5,
+    color: ['#16a34a','#2563eb','#7c3aed','#d97706','#ec4899','#f59e0b'][Math.floor(Math.random()*6)],
+    tilt: Math.random()*10-5, tiltAngle: 0, tiltSpeed: Math.random()*0.1+0.05,
+    speed: Math.random()*3+2
+  }));
+  let frame = 0;
+  function draw() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(p => {
+      p.y += p.speed; p.tiltAngle += p.tiltSpeed; p.tilt = Math.sin(p.tiltAngle)*12;
+      ctx.beginPath(); ctx.lineWidth = p.r; ctx.strokeStyle = p.color;
+      ctx.moveTo(p.x+p.tilt+p.r/2, p.y); ctx.lineTo(p.x+p.tilt, p.y+p.tilt+p.r/2);
+      ctx.stroke();
+    });
+    frame++;
+    if (frame < 180) requestAnimationFrame(draw);
+    else ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+  draw();
+}
+
+function render() {
+  const wrap = document.getElementById('roadmap');
+  wrap.innerHTML = '';
+
+  WEEKS.forEach(w => {
+    const sec = document.createElement('div');
+    sec.className = 'week-section';
+
+    const wDone = w.days.filter(d => done.has(d.n)).length;
+
+    sec.innerHTML = `
+      <div class="week-header">
+        <div class="week-icon" style="background:${w.bgColor}">${w.icon}</div>
+        <div>
+          <div class="week-title" style="color:${w.color}">${w.label}</div>
+          <div class="week-sub">${w.sub}</div>
+        </div>
+        <div class="week-progress" id="week-prog-${w.id}">${wDone} / ${w.days.length}</div>
+      </div>
+      <div class="days-grid" id="grid-${w.id}"></div>
+    `;
+    wrap.appendChild(sec);
+
+    const grid = sec.querySelector('#grid-' + w.id);
+
+    w.days.forEach(d => {
+      const isDone = done.has(d.n);
+      const card = document.createElement('div');
+      card.className = 'day-card' + (isDone ? ' done' : '');
+      card.dataset.day = d.n;
+      card.style.setProperty('--week-color', w.color);
+
+      let tagHtml = '';
+      if (d.tag === 'revision') tagHtml = '<span class="tag tag-revision">Revision Day</span>';
+      else if (d.tag === 'practice') tagHtml = '<span class="tag tag-practice">Practice Day</span>';
+      else if (d.tag === 'project') tagHtml = '<span class="tag tag-project">Final Project</span>';
+
+      card.innerHTML = `
+        <div class="card-top">
+          <div class="day-num">Day ${d.n}</div>
+          <div class="check-box">
+            <svg class="check-svg" width="11" height="9" viewBox="0 0 11 9" fill="none">
+              <polyline points="1,4.5 4,7.5 10,1.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="day-topics">${d.topics.replace(/\n/g, '<br>')}</div>
+        ${tagHtml}
+      `;
+
+      card.addEventListener('click', () => toggle(d.n));
+      grid.appendChild(card);
+    });
+  });
+
+  updateAll();
+}
+
+render();
+</script>
+</body>
+</html>
